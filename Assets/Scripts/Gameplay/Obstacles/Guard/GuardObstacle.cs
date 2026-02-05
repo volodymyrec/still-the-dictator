@@ -3,41 +3,24 @@ using UnityEngine;
 public class GuardObstacle : MonoBehaviour
 {
     [Header("References")]
-    [Tooltip("Child transform that holds the cone object (with collider + mesh).")]
+    [Tooltip("Optional: child transform that holds the cone object.")]
     [SerializeField] private Transform viewConeRoot;
-
-    [Header("Alert")]
-    [Tooltip("How much alert per second while player is in view")]
-    [SerializeField] private float alertPerSecond = 0.35f;
-
-    [Tooltip("Reference to AlertManager. If empty, will FindFirstObjectByType in Awake.")]
-    [SerializeField] private AlertManager alertManager;
-
-    private bool playerDetected;
 
     private void Awake()
     {
         if (viewConeRoot == null)
-        {
-            var t = transform.Find("ViewCone");
-            if (t != null) viewConeRoot = t;
-        }
-
-        if (alertManager == null)
-            alertManager = Object.FindFirstObjectByType<AlertManager>();
-
-        // НІЧОГО не прив'язуємо через SetOwner.
-        // GuardViewConeDetector сам викликає OnPlayerDetected / OnPlayerLost через SendMessageUpwards.
+            viewConeRoot = transform.Find("ViewCone");
     }
 
-    private void Update()
+    // Викликається ViewConeDetector один раз при вході (SendMessageUpwards)
+    public void OnPlayerDetected()
     {
-        if (!playerDetected) return;
-        if (alertManager == null) return;
-
-        alertManager.AddAlert(alertPerSecond * Time.deltaTime);
+        // нічого не додаємо щосекунди
+        // (Alert додається один раз у ViewConeDetector через AddGuardAlert)
     }
 
-    public void OnPlayerDetected() => playerDetected = true;
-    public void OnPlayerLost() => playerDetected = false;
+    public void OnPlayerLost()
+    {
+        // нічого робити не потрібно
+    }
 }

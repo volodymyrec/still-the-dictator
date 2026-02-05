@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 1428131958107225002}
   - component: {fileID: 2700096551405163232}
   - component: {fileID: 1042195089401939685}
-  - component: {fileID: 4178050448733073965}
+  - component: {fileID: 4785320995336361085}
+  - component: {fileID: 4293438986996248253}
   m_Layer: 0
   m_Name: ViewCone
   m_TagString: Untagged
@@ -83,20 +84,12 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
+      - {x: 5.193533, y: -3.0045333}
+      - {x: 5.7053676, y: -1.8570895}
+      - {x: 5.967022, y: -0.6282122}
+      - {x: 5.967022, y: 0.6282124}
+      - {x: 5.7053676, y: 1.8570896}
+      - {x: 5.193533, y: 3.0045333}
   m_UseDelaunayMesh: 1
 --- !u!23 &1428131958107225002
 MeshRenderer:
@@ -167,10 +160,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66c80537b08a944e09eec38b570a171a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ViewConeMesh
-  viewDistance: 1.71
+  viewDistance: 6
   viewAngle: 60.1
   resolution: 5
---- !u!114 &4178050448733073965
+--- !u!114 &4785320995336361085
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -179,11 +172,24 @@ MonoBehaviour:
   m_GameObject: {fileID: 2486491919909798328}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f93ff0fdaaec842218b9acbe8a1a357f, type: 3}
+  m_Script: {fileID: 11500000, guid: 9f5a52f3427704790bec16309d2c9a8b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraViewConeDetector
-  alert: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Obstacles.ViewConeDetector
   playerTag: Player
+  threatType: 0
+--- !u!210 &4293438986996248253
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2486491919909798328}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 2
+  m_SortAtRoot: 0
+  m_Sort3DAs2D: 0
 --- !u!1 &3239596886532759194
 GameObject:
   m_ObjectHideFlags: 0

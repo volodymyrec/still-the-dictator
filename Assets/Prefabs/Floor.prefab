@@ -407,9 +407,8 @@ GameObject:
   - component: {fileID: 1489160976012933450}
   - component: {fileID: 2236613087869403703}
   - component: {fileID: 2784683078005355480}
-  - component: {fileID: 486520066134169564}
   - component: {fileID: 4980724408438504515}
-  - component: {fileID: 6506299800926486100}
+  - component: {fileID: 5163229633664362067}
   m_Layer: 0
   m_Name: ViewCone
   m_TagString: Untagged
@@ -479,20 +478,12 @@ PolygonCollider2D:
   m_Points:
     m_Paths:
     - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
-    - - {x: 0, y: 0}
-      - {x: -0.6, y: -1.2}
-      - {x: 0.6, y: -1.2}
+      - {x: 2.5808926, y: -1.529377}
+      - {x: 2.8467932, y: -0.94645023}
+      - {x: 2.9828465, y: -0.32035404}
+      - {x: 2.9828465, y: 0.32035416}
+      - {x: 2.8467932, y: 0.94645035}
+      - {x: 2.5808926, y: 1.529377}
   m_UseDelaunayMesh: 1
 --- !u!23 &1489160976012933450
 MeshRenderer:
@@ -566,22 +557,6 @@ MonoBehaviour:
   viewDistance: 3
   viewAngle: 61.3
   resolution: 5
---- !u!114 &486520066134169564
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4064027597983288299}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b493f533454324f3b849df2ba5d17168, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GuardViewCone
-  viewConeRoot: {fileID: 0}
-  localOffset: {x: 0.25, y: 0.15}
-  moveThreshold: 0.0005
-  useGuardScaleForDirection: 0
 --- !u!210 &4980724408438504515
 SortingGroup:
   m_ObjectHideFlags: 0
@@ -595,7 +570,7 @@ SortingGroup:
   m_SortingOrder: 2
   m_SortAtRoot: 0
   m_Sort3DAs2D: 0
---- !u!114 &6506299800926486100
+--- !u!114 &5163229633664362067
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -604,11 +579,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 4064027597983288299}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 22829e5d915e34066977f879c227e712, type: 3}
+  m_Script: {fileID: 11500000, guid: 9f5a52f3427704790bec16309d2c9a8b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GuardViewConeDetector
-  alert: {fileID: 0}
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Obstacles.ViewConeDetector
   playerTag: Player
+  threatType: 1
 --- !u!1 &4310049676932720379
 GameObject:
   m_ObjectHideFlags: 0
@@ -748,7 +723,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 794c9b76a56fd498f84bd85caeec529f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardPatrol
-  speed: 1.5
+  speed: 0.9
 --- !u!114 &3053146363073229612
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -778,8 +753,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GuardObstacle
   viewConeRoot: {fileID: 0}
-  alertPerSecond: 0.35
-  alertManager: {fileID: 0}
 --- !u!1 &6236862364422767115
 GameObject:
   m_ObjectHideFlags: 0

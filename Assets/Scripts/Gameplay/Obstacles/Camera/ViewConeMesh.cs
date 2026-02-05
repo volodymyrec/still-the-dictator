@@ -1,62 +1,84 @@
 using UnityEngine;
 
+[ExecuteAlways]
+[RequireComponent(typeof(PolygonCollider2D))]
 [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-public class ViewConeMesh : MonoBehaviour
+public class ViewConeShapeBuilder : MonoBehaviour
 {
-    public float viewDistance = 4f;
-    public float viewAngle = 60f; // degrees
-    public int resolution = 10;
+    [Min(0.1f)] public float viewDistance = 4f;
+    [Range(1f, 179f)] public float viewAngle = 60f;
+    [Range(2, 64)] public int resolution = 10;
 
-    private MeshFilter mf;
+    private PolygonCollider2D _poly;
+    private MeshFilter _mf;
 
     private void Awake()
     {
-        mf = GetComponent<MeshFilter>();
-        GenerateMesh();
+        Cache();
+        Rebuild();
     }
 
-    public void GenerateMesh()
+    private void OnValidate()
     {
-        if (resolution < 1) resolution = 1;
+        Cache();
+        Rebuild();
+    }
 
-        Mesh mesh = new Mesh();
-        mesh.name = "ViewConeMesh";
-        mf.sharedMesh = mesh;
+    private void Cache()
+    {
+        if (!_poly) _poly = GetComponent<PolygonCollider2D>();
+        if (!_mf) _mf = GetComponent<MeshFilter>();
+    }
 
-        int vertCount = resolution + 2;
-        Vector3[] vertices = new Vector3[vertCount];
-        int[] triangles = new int[resolution * 3];
+    public void Rebuild()
+    {
+        if (!_poly || !_mf) return;
 
-        // вершина конуса в нулі (там де камера)
-        vertices[0] = Vector3.zero;
+        // ---- 1) Build points (local space), cone faces +X
+        int pointCount = resolution + 2; // tip + arc points
+        Vector2[] pts2 = new Vector2[pointCount];
+        Vector3[] verts = new Vector3[pointCount];
+
+        pts2[0] = Vector2.zero;
+        verts[0] = Vector3.zero;
 
         float half = viewAngle * 0.5f;
 
-        // Конус дивиться вправо (+X)
         for (int i = 0; i <= resolution; i++)
         {
             float t = (float)i / resolution;
             float angle = -half + viewAngle * t;
             float rad = angle * Mathf.Deg2Rad;
 
-            // напрямок: X = cos, Y = sin  => "вперед" по +X
-            vertices[i + 1] = new Vector3(
-                Mathf.Cos(rad) * viewDistance,
-                Mathf.Sin(rad) * viewDistance,
-                0f
-            );
+            float x = Mathf.Cos(rad) * viewDistance;
+            float y = Mathf.Sin(rad) * viewDistance;
+
+            pts2[i + 1] = new Vector2(x, y);
+            verts[i + 1] = new Vector3(x, y, 0f);
         }
 
+        // ---- 2) Apply to PolygonCollider2D
+        _poly.pathCount = 1;
+        _poly.SetPath(0, pts2);
+
+        // ---- 3) Build mesh from same verts
+        var mesh = new Mesh();
+        mesh.name = "ViewConeMesh";
+
+        int[] tris = new int[resolution * 3];
         for (int i = 0; i < resolution; i++)
         {
             int k = i * 3;
-            triangles[k] = 0;
-            triangles[k + 1] = i + 1;
-            triangles[k + 2] = i + 2;
+            tris[k] = 0;
+            tris[k + 1] = i + 1;
+            tris[k + 2] = i + 2;
         }
 
-        mesh.vertices = vertices;
-        mesh.triangles = triangles;
+        mesh.vertices = verts;
+        mesh.triangles = tris;
         mesh.RecalculateBounds();
+        mesh.RecalculateNormals();
+
+        _mf.sharedMesh = mesh;
     }
 }

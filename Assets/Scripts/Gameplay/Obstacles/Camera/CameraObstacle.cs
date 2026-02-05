@@ -20,41 +20,15 @@ public class CameraObstacle : MonoBehaviour
     [Tooltip("Optional: view cone root. If empty, will try to find child named 'ViewCone'.")]
     public Transform viewConeRoot;
 
-    [Header("Alert")]
-    [Tooltip("How much alert per second while player is in view")]
-    public float alertPerSecond = 0.35f;
-
-    [Tooltip("Reference to AlertManager. If empty, will FindFirstObjectByType in Awake.")]
-    public AlertManager alertManager;
-
-    private bool playerDetected;
-
     private void Awake()
     {
         if (visualRoot == null)
-        {
-            var v = transform.Find("Visual");
-            if (v != null) visualRoot = v;
-        }
+            visualRoot = transform.Find("Visual");
 
         if (viewConeRoot == null)
-        {
-            var t = transform.Find("ViewCone");
-            if (t != null) viewConeRoot = t;
-        }
-
-        if (alertManager == null)
-            alertManager = Object.FindFirstObjectByType<AlertManager>();
+            viewConeRoot = transform.Find("ViewCone");
 
         ApplyDirection();
-    }
-
-    private void Update()
-    {
-        if (!playerDetected) return;
-        if (alertManager == null) return;
-
-        alertManager.AddAlert(alertPerSecond * Time.deltaTime);
     }
 
     private void ApplyDirection()
@@ -70,10 +44,7 @@ public class CameraObstacle : MonoBehaviour
         ApplyFlipTo(viewConeRoot, dirSign);
     }
 
-    public void ReapplyDirection()
-    {
-        ApplyDirection();
-    }
+    public void ReapplyDirection() => ApplyDirection();
 
     private static void ApplyFlipTo(Transform target, int sign)
     {
@@ -84,6 +55,7 @@ public class CameraObstacle : MonoBehaviour
         target.localScale = s;
     }
 
-    public void OnPlayerDetected() => playerDetected = true;
-    public void OnPlayerLost() => playerDetected = false;
+    // Викликається ViewConeDetector, але нічого робити не треба
+    public void OnPlayerDetected() { }
+    public void OnPlayerLost() { }
 }
